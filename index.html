@@ -17,7 +17,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'monospace']
           }
         }
@@ -27,8 +27,21 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 
+  <style>
+    h1, h2, h3, .font-display { font-family: 'Sora', 'Plus Jakarta Sans', sans-serif; letter-spacing: -.02em; }
+    .hand { font-family: 'Caveat', cursive; font-weight: 700; letter-spacing: 0; }
+    .video-wrap { position: relative; aspect-ratio: 16 / 9; border-radius: 1.5rem; overflow: hidden; background: #000; }
+    .video-wrap iframe, .video-wrap .poster { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .video-wrap .poster { background-size: cover; background-position: center; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .video-wrap .poster::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,12,.15), rgba(5,5,12,.65)); }
+    .play-btn { position: relative; width: 88px; height: 88px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 1.8rem; background: linear-gradient(135deg, var(--a1), var(--a2)); box-shadow: 0 0 0 0 rgba(168,85,247,.6); animation: ring 2s infinite; transition: transform .3s; }
+    .poster:hover .play-btn { transform: scale(1.1); }
+    @keyframes ring { 70% { box-shadow: 0 0 0 28px rgba(168,85,247,0); } 100% { box-shadow: 0 0 0 0 rgba(168,85,247,0); } }
+    .glow-card { position: relative; }
+    .glow-card::before { content: ''; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, var(--a1), transparent 40%, var(--a2)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: .55; pointer-events: none; }
+  </style>
   <style>
     :root {
       --bg: #07070d;
@@ -58,7 +71,7 @@
     body {
       background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
       transition: background-color .4s ease, color .4s ease;
     }
@@ -202,6 +215,7 @@
       <a href="#home" class="font-mono font-bold text-lg sm:text-xl grad-text">&lt;AlienZeus /&gt;</a>
 
       <nav class="hidden lg:flex items-center gap-8" aria-label="Primary">
+        <a href="#intro" class="nav-link">Intro</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#experience" class="nav-link">Experience</a>
         <a href="#skills" class="nav-link">Skills</a>
@@ -212,19 +226,20 @@
 
       <div class="flex items-center gap-3">
         <button class="theme-btn" id="themeBtn" aria-label="Toggle theme"><i class="fa-solid fa-sun" id="themeIcon"></i></button>
-        <a href="#contact" class="btn btn-primary hidden sm:inline-flex !py-2.5 !px-5 text-sm">Hire Me</a>
+        <a href="https://cto.ezionic.com/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary hidden sm:inline-flex !py-2.5 !px-5 text-sm"><i class="fa-solid fa-file-arrow-down"></i> Resume</a>
         <button id="menuBtn" class="lg:hidden theme-btn" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
       </div>
     </div>
 
     <div id="mobileMenu" class="hidden lg:hidden mx-4 mb-3 card rounded-2xl p-4">
       <div class="flex flex-col">
+        <a href="#intro" class="mlink py-3 px-3 rounded-lg font-medium">Intro Video</a>
         <a href="#about" class="mlink py-3 px-3 rounded-lg font-medium">About</a>
         <a href="#experience" class="mlink py-3 px-3 rounded-lg font-medium">Experience</a>
         <a href="#skills" class="mlink py-3 px-3 rounded-lg font-medium">Skills</a>
         <a href="#projects" class="mlink py-3 px-3 rounded-lg font-medium">Projects</a>
         <a href="#education" class="mlink py-3 px-3 rounded-lg font-medium">Education</a>
-        <a href="#contact" class="mlink btn btn-primary mt-2">Hire Me</a>
+        <a href="https://cto.ezionic.com/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary mt-2"><i class="fa-solid fa-file-arrow-down"></i> View Resume</a>
       </div>
     </div>
   </header>
@@ -251,7 +266,8 @@
 
           <div class="mt-9 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
             <a href="#projects" class="btn btn-primary">See Live Projects <i class="fa-solid fa-arrow-down"></i></a>
-            <a href="#contact" class="btn btn-ghost"><i class="fa-regular fa-paper-plane"></i> Let's Talk</a>
+            <a href="#intro" class="btn btn-ghost"><i class="fa-solid fa-circle-play" style="color:#ef4444"></i> Watch Intro</a>
+            <a href="https://cto.ezionic.com/resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-solid fa-file-pdf" style="color:#f43f5e"></i> Resume</a>
           </div>
 
           <div class="mt-10 flex items-center gap-3 justify-center lg:justify-start">
@@ -295,6 +311,29 @@
         <div class="marquee gap-4">
           <div class="flex gap-4 pr-4 shrink-0" id="marqueeA"></div>
           <div class="flex gap-4 pr-4 shrink-0" id="marqueeB" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTRO VIDEO -->
+    <section id="intro" class="py-20 sm:py-28 px-5 sm:px-8">
+      <div class="max-w-5xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12">
+          <div class="section-eyebrow mb-3">// meet me</div>
+          <h2 class="text-3xl sm:text-5xl font-extrabold">Watch my <span class="grad-text">intro video</span></h2>
+          <p class="hand text-2xl sm:text-3xl mt-3" style="color:var(--a3)">a quick hello, in under a few minutes ↓</p>
+        </div>
+        <div class="reveal glow-card card rounded-[1.75rem] p-2 sm:p-3 shadow-2xl">
+          <div class="video-wrap" id="videoWrap" data-id="1SIC8HejemM">
+            <div class="poster" id="videoPoster" role="button" tabindex="0" aria-label="Play intro video" style="background-image:url('https://i.ytimg.com/vi/1SIC8HejemM/hqdefault.jpg')">
+              <span class="play-btn"><i class="fa-solid fa-play ml-1"></i></span>
+              <span class="absolute bottom-4 left-4 right-4 text-white text-sm font-semibold text-left drop-shadow flex items-center gap-2"><i class="fa-brands fa-youtube" style="color:#ff0000"></i> Alien Zeus — Introduction</span>
+            </div>
+          </div>
+        </div>
+        <div class="reveal mt-6 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://cto.ezionic.com/resume.pdf" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa-solid fa-file-arrow-down"></i> View My Resume</a>
+          <a href="https://www.youtube.com/watch?v=1SIC8HejemM" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fa-brands fa-youtube" style="color:#ff0000"></i> Open on YouTube</a>
         </div>
       </div>
     </section>
@@ -513,6 +552,7 @@
             <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
               <a href="https://wa.me/8801710741250" target="_blank" rel="noopener" class="btn" style="background:#fff;color:#4338ca"><i class="fa-brands fa-whatsapp text-lg"></i> Chat on WhatsApp</a>
               <a href="mailto:alienzeus7432@gmail.com" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)"><i class="fa-regular fa-envelope"></i> Send an Email</a>
+              <a href="https://cto.ezionic.com/resume.pdf" target="_blank" rel="noopener" class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4)"><i class="fa-solid fa-file-pdf"></i> Resume</a>
             </div>
           </div>
         </div>
@@ -614,12 +654,13 @@
       { title: 'DABAA Billing System', cat: 'Business', icon: 'fa-file-invoice-dollar', url: 'https://dabaa.zoomenterprisebd.com', desc: 'Complete billing application for businesses with advanced features and secure authentication.', tags: ['Billing', 'Auth', 'JavaScript'] }
     ];
 
+    // [icon classes, name, brand color]
     const SKILLS = [
-      ['fa-brands fa-js', 'JavaScript'], ['fa-brands fa-php', 'PHP'], ['fa-brands fa-react', 'React'],
-      ['fa-solid fa-n', 'Next.js'], ['fa-brands fa-laravel', 'Laravel'], ['fa-brands fa-node-js', 'Node.js'],
-      ['fa-solid fa-database', 'MySQL / MariaDB'], ['fa-solid fa-leaf', 'MongoDB'], ['fa-brands fa-python', 'Python'],
-      ['fa-brands fa-html5', 'HTML5'], ['fa-brands fa-css3-alt', 'CSS3'], ['fa-brands fa-git-alt', 'Git'],
-      ['fa-solid fa-server', 'Nginx'], ['fa-solid fa-cloud', 'VPS / Linux'], ['fa-solid fa-fire', 'Firebase'], ['fa-solid fa-lock', 'Clerk Auth']
+      ['fa-brands fa-js', 'JavaScript', '#f7df1e'], ['fa-brands fa-php', 'PHP', '#8892bf'], ['fa-brands fa-react', 'React', '#61dafb'],
+      ['fa-solid fa-n', 'Next.js', '#9ca3af'], ['fa-brands fa-laravel', 'Laravel', '#ff2d20'], ['fa-brands fa-node-js', 'Node.js', '#68a063'],
+      ['fa-solid fa-database', 'MySQL / MariaDB', '#00758f'], ['fa-solid fa-leaf', 'MongoDB', '#47a248'], ['fa-brands fa-python', 'Python', '#3776ab'],
+      ['fa-brands fa-html5', 'HTML5', '#e34f26'], ['fa-brands fa-css3-alt', 'CSS3', '#1572b6'], ['fa-brands fa-git-alt', 'Git', '#f05032'],
+      ['fa-solid fa-server', 'Nginx', '#009639'], ['fa-brands fa-linux', 'VPS / Linux', '#fcc624'], ['fa-solid fa-fire', 'Firebase', '#ffca28'], ['fa-solid fa-user-lock', 'Clerk Auth', '#6c47ff']
     ];
 
     const ROLES = ['Chief Technology Officer', 'Full-Stack Developer', 'System Architect', 'AI-Integration Builder'];
@@ -684,11 +725,11 @@
     })();
 
     /* ---------- MARQUEE + SKILLS ---------- */
-    const marqueeHTML = SKILLS.map(s => `<span class="chip !text-sm !py-2 !px-4"><i class="${s[0]}" style="color:var(--a1)"></i>${s[1]}</span>`).join('');
+    const marqueeHTML = SKILLS.map(s => `<span class="chip !text-sm !py-2 !px-4"><i class="${s[0]}" style="color:${s[2]}"></i>${s[1]}</span>`).join('');
     $('#marqueeA').innerHTML = marqueeHTML; $('#marqueeB').innerHTML = marqueeHTML;
     $('#skillGrid').innerHTML = SKILLS.map((s, i) => `
-      <div class="reveal skill card rounded-2xl p-5 sm:p-6 text-center" style="transition-delay:${(i % 4) * 70}ms">
-        <i class="${s[0]} text-3xl sm:text-4xl grad-text mb-3"></i>
+      <div class="reveal skill glow-card card rounded-2xl p-5 sm:p-6 text-center" style="transition-delay:${(i % 4) * 70}ms">
+        <i class="${s[0]} text-4xl sm:text-5xl mb-3" style="color:${s[2]};filter:drop-shadow(0 6px 14px ${s[2]}66)"></i>
         <div class="font-semibold text-sm sm:text-base">${s[1]}</div>
       </div>`).join('');
 
@@ -848,6 +889,25 @@
     });
 
     $('#year').textContent = new Date().getFullYear();
+
+    /* ---------- INTRO VIDEO (click-to-play, privacy-friendly) ---------- */
+    (function () {
+      const wrap = $('#videoWrap'), poster = $('#videoPoster'), id = wrap.dataset.id;
+      // Upgrade to the HD thumbnail when available
+      const img = new Image();
+      img.onload = () => { if (img.naturalWidth > 200) poster.style.backgroundImage = `url('${img.src}')`; };
+      img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+      function play() {
+        const f = document.createElement('iframe');
+        f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+        f.title = 'Alien Zeus — Introduction video';
+        f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+        f.allowFullscreen = true;
+        wrap.replaceChildren(f);
+      }
+      poster.addEventListener('click', play);
+      poster.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(); } });
+    })();
   </script>
 </body>
 </html>
